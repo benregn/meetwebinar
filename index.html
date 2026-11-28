@@ -9,59 +9,119 @@
   <meta property="og:title" content="MeetWebinar — Run real webinars on Google Meet">
   <meta property="og:description" content="Registration, reminders, live polls and Q&A, and proof of who actually showed up. Join the waitlist.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a73e8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='white'%3EMW%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff4f2e'/%3E%3Cpath d='M8 8h48v48H8z' fill='none' stroke='%231f1c18' stroke-width='4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%231647d7'/%3E%3Cpath d='M14 42h36M14 32h36' stroke='%231f1c18' stroke-width='5'/%3E%3C/svg%3E">
   <style>
+    @font-face {
+      font-family: "Anton";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/anton-400-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Anton";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/anton-400-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     :root {
-      --ink: #17233f;
-      --ink-soft: #31405f;
-      --muted: #61708a;
-      --line: #dce5f2;
-      --paper: #ffffff;
-      --wash: #f5f8fd;
-      --blue: #1a73e8;
-      --blue-dark: #1557b0;
-      --blue-soft: #e8f0fe;
-      --green: #188038;
-      --green-soft: #e6f4ea;
-      --yellow: #fbbc04;
-      --yellow-soft: #fef7e0;
-      --red: #d93025;
-      --shadow: 0 24px 70px rgba(23, 35, 63, .13);
-      --shadow-soft: 0 14px 40px rgba(23, 35, 63, .09);
-      --radius-lg: 28px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-      --max: 1120px;
+      --paper: #f2ead8;
+      --paper-warm: #e4d6ba;
+      --paper-light: #fbf5e9;
+      --ink: #1f1c18;
+      --ink-soft: #443e35;
+      --ink-mute: #665d50;
+      --orange: #ff4f2e;
+      --orange-dark: #9f2412;
+      --orange-soft: #ffd1c5;
+      --blue: #1647d7;
+      --blue-dark: #092b8d;
+      --blue-soft: #cfddff;
+      --teal: #007e70;
+      --teal-dark: #00463e;
+      --teal-soft: #bce6dd;
+      --red: #b32b1d;
+      --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+      --shadow-print: 0 18px 50px rgba(31, 28, 24, .20);
+      --shadow-paper: 0 10px 28px rgba(31, 28, 24, .14);
+      --max: 1180px;
+      --display: "Anton", Impact, sans-serif;
+      --body: "Archivo", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--blue) var(--paper-warm);
+    }
     body {
       margin: 0;
+      overflow-x: clip;
       color: var(--ink);
       background:
-        radial-gradient(circle at 8% 0%, rgba(26, 115, 232, .12), transparent 32rem),
-        radial-gradient(circle at 88% 12%, rgba(24, 128, 56, .10), transparent 28rem),
-        linear-gradient(180deg, #fbfdff 0%, #f7faff 48%, #ffffff 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        radial-gradient(circle at 12% 18%, rgba(255, 79, 46, .12), transparent 24rem),
+        radial-gradient(circle at 88% 4%, rgba(22, 71, 215, .11), transparent 25rem),
+        linear-gradient(180deg, var(--paper) 0%, #eadcc1 100%);
+      font-family: var(--body);
       font-size: 16px;
       line-height: 1.55;
       text-rendering: optimizeLegibility;
+      caret-color: var(--blue);
     }
 
-    a { color: inherit; }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      background-image: var(--paper-grain);
+      mix-blend-mode: multiply;
+      opacity: .45;
+    }
+
+    ::selection { background: var(--blue); color: var(--paper-light); }
+    a { color: inherit; text-underline-offset: .16em; }
     img, svg { max-width: 100%; }
     button, input { font: inherit; }
+    button { caret-color: transparent; }
+    :focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 4px;
+    }
 
     .skip-link {
       position: absolute;
       left: 1rem;
       top: -10rem;
-      z-index: 20;
-      padding: .7rem 1rem;
-      border-radius: 999px;
-      background: var(--ink);
-      color: white;
+      z-index: 30;
+      padding: .75rem 1rem;
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      color: var(--ink);
+      font-weight: 800;
       text-decoration: none;
       transition: top .2s ease;
     }
@@ -75,167 +135,263 @@
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(220, 229, 242, .78);
-      background: rgba(251, 253, 255, .84);
-      backdrop-filter: blur(18px);
+      z-index: 20;
+      border-bottom: 2px solid var(--ink);
+      background:
+        linear-gradient(90deg, rgba(255, 79, 46, .92), rgba(255, 79, 46, .82) 36%, rgba(242, 234, 216, .94) 36.2%),
+        var(--paper);
+      box-shadow: 0 4px 0 rgba(22, 71, 215, .28);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
+      min-height: 66px;
       gap: 1rem;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: .7rem;
-      font-weight: 800;
-      letter-spacing: -.03em;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.25rem;
+      letter-spacing: .02em;
       text-decoration: none;
-      font-size: 1.12rem;
+      text-transform: uppercase;
     }
     .brand-mark {
       display: grid;
       width: 38px;
       height: 38px;
       place-items: center;
-      border-radius: 13px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--blue), #6c8cff 62%, #8cc7ff);
-      box-shadow: 0 9px 22px rgba(26, 115, 232, .22);
-      font-size: .78rem;
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 3px 3px 0 var(--blue);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: .74rem;
+      font-weight: 900;
       letter-spacing: -.02em;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(.7rem, 2vw, 1.6rem);
-      color: var(--muted);
-      font-size: .95rem;
+      gap: clamp(.65rem, 2vw, 1.35rem);
+      color: var(--ink-soft);
+      font-size: .91rem;
+      font-weight: 750;
     }
     .nav-links a {
-      text-decoration: none;
+      padding: .35rem .1rem;
+      text-decoration-thickness: 2px;
+      text-decoration-color: transparent;
     }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--blue);
+    }
     .nav-cta {
+      border: 2px solid var(--ink);
+      padding: .52rem .82rem !important;
+      background: var(--blue);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--paper-light) !important;
+      text-decoration: none !important;
+    }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    h1, h2, h3 {
+      margin: 0;
+      text-wrap: balance;
+    }
+    h1, h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      letter-spacing: -.015em;
+      line-height: .94;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 820px;
+      font-size: clamp(3rem, 7.4vw, 5.35rem);
+      text-shadow: .045em .045em 0 rgba(22, 71, 215, .42);
+    }
+    h2 {
+      max-width: 920px;
+      font-size: clamp(2.35rem, 5.3vw, 4.35rem);
+    }
+    h3 {
+      font-size: clamp(1.12rem, 2vw, 1.42rem);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+    p { max-width: 72ch; }
+
+    .button {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
-      padding: .64rem 1rem;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff !important;
-      font-weight: 750;
-      box-shadow: 0 10px 24px rgba(23, 35, 63, .16);
+      gap: .55rem;
+      min-height: 52px;
+      padding: .86rem 1.08rem;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: .01em;
+      text-decoration: none;
+      transition: transform .18s cubic-bezier(.16, 1, .3, 1), box-shadow .18s cubic-bezier(.16, 1, .3, 1), background .18s ease;
     }
+    .button:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .button:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .button:disabled {
+      cursor: wait;
+      opacity: .72;
+      transform: none;
+    }
+    .button-primary {
+      background: var(--blue);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--paper-light);
+    }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-secondary {
+      background: var(--paper-light);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink);
+    }
+    .button-secondary:hover { background: var(--teal-soft); }
 
     .hero {
       position: relative;
-      overflow: hidden;
-      padding: clamp(4.2rem, 8vw, 7rem) 0 clamp(3.8rem, 7vw, 6rem);
+      overflow: clip;
+      padding: clamp(1.4rem, 3vw, 2.5rem) 0 clamp(3.2rem, 6vw, 5.2rem);
+      border-bottom: 2px solid var(--ink);
+      background:
+        linear-gradient(102deg, rgba(255, 79, 46, .96) 0 57%, rgba(242, 234, 216, .92) 57.2% 100%),
+        var(--orange);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .88fr);
-      align-items: center;
-      gap: clamp(2.5rem, 6vw, 5rem);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      margin: 0 0 1.2rem;
-      padding: .42rem .72rem;
-      border: 1px solid #c9d8f6;
-      border-radius: 999px;
-      background: rgba(232, 240, 254, .72);
-      color: var(--blue-dark);
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
+    .hero::before,
+    .hero::after {
       content: "";
-      width: .55rem;
-      height: .55rem;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 4px rgba(24, 128, 56, .12);
+      position: absolute;
+      z-index: 0;
+      width: 54px;
+      height: 54px;
+      opacity: .78;
+      background:
+        linear-gradient(var(--ink), var(--ink)) center/100% 2px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) center/2px 100% no-repeat;
     }
-    h1, h2, h3 { line-height: 1.06; margin: 0; letter-spacing: -.045em; }
-    h1 {
-      max-width: 780px;
-      font-size: clamp(2.75rem, 6.7vw, 5.8rem);
+    .hero::before { left: 22px; top: 92px; }
+    .hero::after { right: 24px; bottom: 24px; }
+    .hero-sheet {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, .72fr);
+      grid-template-areas:
+        "copy coupon"
+        "workflow workflow";
+      gap: clamp(1.2rem, 2.6vw, 2.2rem);
+      align-items: start;
     }
-    h2 {
-      font-size: clamp(2rem, 4.3vw, 3.45rem);
+    .hero-sheet > * { min-width: 0; }
+    .hero-copy {
+      grid-area: copy;
+      padding-top: clamp(.5rem, 2vw, 2rem);
     }
-    h3 { font-size: 1.25rem; }
+    .validation-stamp {
+      display: inline-block;
+      margin: 1rem 0 0;
+      padding: .34rem .58rem;
+      border: 2px solid var(--orange-dark);
+      color: var(--orange-dark);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      background: var(--paper-light);
+    }
     .hero-copy > p.lede {
-      max-width: 710px;
-      margin: 1.35rem 0 0;
-      color: var(--ink-soft);
-      font-size: clamp(1.08rem, 2vw, 1.34rem);
-      line-height: 1.48;
+      max-width: 690px;
+      margin: 1.1rem 0 0;
+      color: var(--ink);
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      font-weight: 650;
+      line-height: 1.45;
     }
     .hero-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: .9rem;
-      margin-top: 1.7rem;
+      margin-top: 1.25rem;
     }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-      min-height: 52px;
-      padding: .88rem 1.2rem;
-      border: 0;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    .button:hover { transform: translateY(-1px); }
-    .button:active { transform: translateY(0); }
-    .button-primary {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 14px 28px rgba(26, 115, 232, .24);
-    }
-    .button-primary:hover { background: var(--blue-dark); }
-    .button-secondary {
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .8);
-      color: var(--ink);
-    }
-    .button-secondary:hover { box-shadow: var(--shadow-soft); }
     .hero-proof {
       margin: 1rem 0 0;
-      color: var(--muted);
-      font-size: .94rem;
+      color: #40150c;
+      font-size: .95rem;
+      font-weight: 700;
     }
 
+    .signup-coupon {
+      grid-area: coupon;
+      position: relative;
+      padding: clamp(1rem, 2vw, 1.3rem);
+      border: 3px solid var(--blue-dark);
+      background:
+        radial-gradient(circle at 0 50%, transparent 0 12px, var(--paper-light) 12.5px),
+        radial-gradient(circle at 100% 50%, transparent 0 12px, var(--paper-light) 12.5px),
+        repeating-linear-gradient(0deg, rgba(22, 71, 215, .08) 0 1px, transparent 1px 8px),
+        var(--paper-light);
+      background-blend-mode: normal;
+      box-shadow: 8px 8px 0 var(--blue), var(--shadow-print);
+      transform: rotate(1.1deg);
+    }
+    .signup-coupon::before {
+      content: "";
+      position: absolute;
+      inset: .55rem;
+      pointer-events: none;
+      border: 2px dashed rgba(22, 71, 215, .62);
+    }
+    .coupon-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: .9rem;
+      color: var(--blue-dark);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
     .signup-panel {
-      margin-top: 1.55rem;
-      padding: 1rem;
-      border: 1px solid rgba(201, 216, 246, .95);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, .86);
-      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 1;
     }
     .signup-form {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: .7rem;
+      gap: .72rem;
       align-items: start;
+    }
+    .signup-coupon .signup-form,
+    .final-cta .signup-form,
+    dialog .signup-form {
+      grid-template-columns: 1fr;
     }
     .field {
       display: grid;
@@ -245,21 +401,24 @@
     .field span {
       color: var(--ink-soft);
       font-size: .82rem;
-      font-weight: 750;
+      font-weight: 850;
     }
     .field input[type="email"] {
       width: 100%;
       min-height: 52px;
-      padding: .85rem 1rem;
-      border: 1px solid #c8d3e4;
-      border-radius: 999px;
+      padding: .86rem .95rem;
+      border: 2px solid var(--ink);
+      border-radius: 0;
       outline: none;
-      background: #fff;
+      background: #fffaf0;
+      box-shadow: inset 2px 2px 0 rgba(22, 71, 215, .12);
       color: var(--ink);
+      font-weight: 650;
     }
+    .field input[type="email"]::placeholder { color: #756c5e; opacity: 1; }
     .field input[type="email"]:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(26, 115, 232, .12);
+      box-shadow: inset 2px 2px 0 rgba(22, 71, 215, .12), 0 0 0 4px rgba(0, 126, 112, .20);
     }
     .visually-hidden {
       position: absolute !important;
@@ -282,281 +441,282 @@
     .form-note, .form-status {
       grid-column: 1 / -1;
       margin: 0;
-      color: var(--muted);
+      color: var(--ink-mute);
       font-size: .86rem;
     }
-    .form-status { min-height: 1.3em; font-weight: 700; }
+    .form-note { font-weight: 650; }
+    .form-status { min-height: 1.3em; font-weight: 850; }
     .form-status[data-tone="error"] { color: var(--red); }
-    .form-status[data-tone="success"] { color: var(--green); }
+    .form-status[data-tone="success"] { color: var(--teal-dark); }
 
-    .concept-wrap {
+    .workflow-print {
+      grid-area: workflow;
       position: relative;
-    }
-    .concept-caption {
-      margin: .85rem 0 0;
-      color: var(--muted);
-      font-size: .82rem;
-      text-align: center;
-    }
-    .concept {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(205, 218, 238, .95);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, .92);
-      box-shadow: var(--shadow);
-    }
-    .concept-topbar {
-      display: flex;
-      align-items: center;
-      gap: .45rem;
-      height: 44px;
-      padding: 0 1rem;
-      border-bottom: 1px solid var(--line);
-      background: #f7f9fd;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot.red { background: #ff5f57; }
-    .dot.yellow { background: #febc2e; }
-    .dot.green { background: #28c840; }
-    .concept-url {
-      flex: 1;
-      height: 24px;
-      margin-left: .35rem;
-      border-radius: 999px;
-      background: #edf1f7;
-    }
-    .concept-body {
-      display: grid;
-      grid-template-columns: 1fr 112px;
-      min-height: 405px;
-    }
-    .meet-stage {
-      position: relative;
-      padding: 1.3rem;
+      margin-top: clamp(.4rem, 2vw, 1rem);
+      padding: clamp(1rem, 2vw, 1.35rem);
+      border: 2px solid var(--ink);
       background:
-        linear-gradient(135deg, rgba(23, 35, 63, .96), rgba(38, 54, 88, .94)),
+        linear-gradient(90deg, rgba(31, 28, 24, .92), rgba(31, 28, 24, .86)),
         var(--ink);
+      box-shadow: 7px 7px 0 rgba(22, 71, 215, .72);
+      color: var(--paper-light);
     }
-    .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: .8rem;
-      height: 100%;
-    }
-    .person {
-      position: relative;
-      overflow: hidden;
-      min-height: 128px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #425070, #2c3856);
-    }
-    .person::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 28%;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      background: rgba(255,255,255,.26);
-    }
-    .person::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -34px;
-      width: 112px;
-      height: 90px;
-      border-radius: 60px 60px 0 0;
-      transform: translateX(-50%);
-      background: rgba(255,255,255,.19);
-    }
-    .person.featured {
-      grid-column: 1 / -1;
-      min-height: 160px;
-      background: linear-gradient(145deg, #4c6cb3, #263b68);
-    }
-    .live-pill {
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      z-index: 1;
-      padding: .34rem .58rem;
-      border-radius: 999px;
-      background: rgba(217, 48, 37, .95);
-      color: white;
-      font-size: .7rem;
-      font-weight: 900;
-      letter-spacing: .04em;
-    }
-    .control-panel {
+    .workflow-caption {
       display: flex;
-      flex-direction: column;
-      gap: .65rem;
-      padding: .85rem;
-      border-left: 1px solid var(--line);
-      background: #fbfcff;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: #eadfc9;
+      font-size: .82rem;
+      font-weight: 750;
     }
-    .panel-title {
-      color: var(--ink-soft);
-      font-size: .69rem;
-      font-weight: 900;
+    .gather-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: .72rem;
+      align-items: stretch;
+      min-width: 0;
+    }
+    .gather-board::before {
+      content: "";
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      top: 50%;
+      height: 3px;
+      background:
+        repeating-linear-gradient(90deg, var(--orange) 0 12px, transparent 12px 20px);
+      opacity: .8;
+      transform-origin: left center;
+      animation: thread-in 1.1s .18s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .tool-slip {
+      position: relative;
+      z-index: 1;
+      min-height: 116px;
+      padding: .8rem .72rem;
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 4px 4px 0 rgba(255, 79, 46, .72);
+      color: var(--ink);
+      transform: translate(var(--sx, 0), var(--sy, 0)) rotate(var(--sr, 0deg));
+      animation: gather-in 1.05s cubic-bezier(.16, 1, .3, 1) both;
+      animation-delay: var(--ad, 0s);
+    }
+    .tool-slip strong {
+      display: block;
+      font-size: .92rem;
+      line-height: 1.12;
+      text-transform: uppercase;
+    }
+    .tool-slip span {
+      display: block;
+      margin-top: .55rem;
+      color: var(--ink-mute);
+      font-size: .72rem;
+      font-weight: 850;
       letter-spacing: .06em;
       text-transform: uppercase;
     }
-    .mini-card {
-      padding: .62rem;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: white;
-      box-shadow: 0 6px 16px rgba(23, 35, 63, .05);
+    .tool-slip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: .52rem;
+      width: 34px;
+      height: 3px;
+      background: var(--blue);
+      transform: translateX(-50%);
     }
-    .mini-label {
-      color: var(--muted);
-      font-size: .64rem;
-      font-weight: 800;
+    .slip-registration { --sx: -42px; --sy: -34px; --sr: -8deg; --ad: .05s; }
+    .slip-calendar { --sx: 28px; --sy: -46px; --sr: 7deg; --ad: .11s; }
+    .slip-reminders { --sx: -18px; --sy: 42px; --sr: 5deg; --ad: .17s; }
+    .slip-questions { --sx: 36px; --sy: 32px; --sr: -6deg; --ad: .23s; }
+    .slip-attendance { --sx: -30px; --sy: 24px; --sr: 8deg; --ad: .29s; }
+    .slip-export { --sx: 44px; --sy: -26px; --sr: -7deg; --ad: .35s; }
+    @keyframes gather-in {
+      to { transform: translate(0, 0) rotate(0deg); }
     }
-    .mini-value {
-      margin-top: .1rem;
-      color: var(--ink);
-      font-size: .85rem;
-      font-weight: 900;
-    }
-    .mini-bar {
-      height: 6px;
-      margin-top: .45rem;
-      overflow: hidden;
-      border-radius: 999px;
-      background: #e7edf6;
-    }
-    .mini-bar i {
-      display: block;
-      width: 68%;
-      height: 100%;
-      border-radius: inherit;
-      background: var(--green);
-    }
-    .mini-poll i { width: 44%; background: var(--blue); }
-    .mini-card.question {
-      min-height: 66px;
-      color: var(--ink-soft);
-      font-size: .66rem;
-      line-height: 1.35;
+    @keyframes thread-in {
+      from { transform: scaleX(.08); opacity: 0; }
+      to { transform: scaleX(1); opacity: .8; }
     }
 
-    section { padding: clamp(3.7rem, 7vw, 6.2rem) 0; }
+    section { padding: clamp(4rem, 7.5vw, 6.6rem) 0; }
     .section-heading {
-      max-width: 780px;
-      margin-bottom: clamp(1.8rem, 4vw, 3rem);
-    }
-    .section-kicker {
-      margin: 0 0 .75rem;
-      color: var(--blue);
-      font-size: .82rem;
-      font-weight: 900;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 360px);
+      gap: clamp(1.2rem, 4vw, 3rem);
+      align-items: end;
+      margin-bottom: clamp(2rem, 4.5vw, 3.4rem);
     }
     .section-heading p {
-      margin: 1rem 0 0;
-      color: var(--muted);
-      font-size: 1.08rem;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      font-weight: 650;
     }
 
     .pain-section {
-      background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(232,240,254,.34));
+      background:
+        linear-gradient(180deg, rgba(242, 234, 216, .94), rgba(207, 221, 255, .34)),
+        var(--paper);
     }
-    .pain-grid {
+    .pain-collage {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(.9rem, 2vw, 1.35rem);
+      align-items: start;
     }
     .pain-card {
       position: relative;
-      padding: clamp(1.25rem, 2.4vw, 1.7rem);
-      border: 1px solid rgba(220, 229, 242, .95);
-      border-radius: var(--radius-md);
-      background: rgba(255,255,255,.9);
-      box-shadow: 0 10px 30px rgba(23, 35, 63, .06);
+      padding: clamp(1.2rem, 2.2vw, 1.65rem);
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: var(--shadow-paper);
     }
     .pain-card::before {
       content: "";
       position: absolute;
-      left: 1.35rem;
-      top: 0;
-      width: 44px;
-      height: 4px;
-      border-radius: 0 0 999px 999px;
-      background: var(--blue);
+      left: 50%;
+      top: -13px;
+      width: 86px;
+      height: 24px;
+      border: 1px solid rgba(31, 28, 24, .18);
+      background: rgba(251, 245, 233, .72);
+      box-shadow: 0 3px 8px rgba(31, 28, 24, .10);
+      transform: translateX(-50%) rotate(var(--tape, -2deg));
     }
-    .pain-card:nth-child(2)::before { background: var(--yellow); }
-    .pain-card:nth-child(3)::before { background: var(--red); }
-    .pain-card:nth-child(4)::before { background: var(--green); }
-    .pain-card h3 { margin-bottom: .65rem; }
-    .pain-card p { margin: 0; color: var(--muted); }
-    .pain-card blockquote {
-      margin: 1rem 0 0;
-      padding-left: .9rem;
-      border-left: 3px solid var(--blue-soft);
+    .pain-card:nth-child(1) { grid-column: 1 / span 6; transform: rotate(-1.2deg); --tape: -3deg; }
+    .pain-card:nth-child(2) { grid-column: 7 / span 5; margin-top: 2.2rem; transform: rotate(1.1deg); --tape: 2deg; background: #eaf1ff; }
+    .pain-card:nth-child(3) { grid-column: 2 / span 5; margin-top: -.4rem; transform: rotate(.8deg); --tape: 3deg; background: #e1f2ec; }
+    .pain-card:nth-child(4) { grid-column: 7 / span 6; margin-top: 1.3rem; transform: rotate(-.9deg); --tape: -2deg; background: #ffe1d9; }
+    .pain-card h3 {
+      max-width: 26ch;
+      margin-bottom: .7rem;
+      color: var(--ink);
+    }
+    .pain-card p {
+      margin: 0;
       color: var(--ink-soft);
-      font-size: .95rem;
-      font-weight: 700;
+      font-weight: 620;
+    }
+    .pain-card blockquote {
+      margin: 1.2rem 0 0;
+      padding: .9rem 0 0;
+      border-top: 2px dashed rgba(31, 28, 24, .36);
+      color: var(--ink);
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      font-weight: 850;
+      line-height: 1.34;
     }
     .quote-source {
       display: block;
-      margin-top: .35rem;
-      color: var(--muted);
+      margin-top: .42rem;
+      color: var(--ink-mute);
       font-size: .78rem;
-      font-weight: 500;
+      font-weight: 650;
     }
 
+    .how-section {
+      position: relative;
+      overflow: clip;
+      background:
+        linear-gradient(90deg, rgba(0, 126, 112, .18), transparent 42%),
+        var(--paper);
+    }
     .steps {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      counter-reset: steps;
+      gap: clamp(1rem, 2.3vw, 1.5rem);
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 38px;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, var(--teal) 0 11px, transparent 11px 19px);
+      opacity: .72;
     }
     .step {
       position: relative;
-      padding: 1.55rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: white;
-      box-shadow: 0 12px 34px rgba(23, 35, 63, .06);
+      display: flex;
+      flex-direction: column;
+      min-height: 380px;
+      padding: 1.35rem;
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 7px 7px 0 rgba(0, 126, 112, .38);
     }
-    .step-number {
-      display: grid;
-      width: 42px;
-      height: 42px;
+    .step:nth-child(2) { margin-top: 2.1rem; box-shadow: 7px 7px 0 rgba(22, 71, 215, .38); }
+    .step:nth-child(3) { margin-top: 4.2rem; box-shadow: 7px 7px 0 rgba(255, 79, 46, .52); }
+    .step-tag {
+      align-self: flex-start;
       margin-bottom: 1.2rem;
-      place-items: center;
-      border-radius: 14px;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-weight: 900;
+      padding: .34rem .56rem;
+      border: 2px solid var(--ink);
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: .78rem;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    .step p { color: var(--muted); }
+    .step:nth-child(2) .step-tag { background: var(--blue-soft); color: var(--blue-dark); }
+    .step:nth-child(3) .step-tag { background: var(--orange-soft); color: var(--orange-dark); }
+    .step p {
+      color: var(--ink-soft);
+      font-weight: 620;
+    }
+    .artifact {
+      margin-top: auto;
+      padding: .85rem;
+      border: 2px dashed rgba(31, 28, 24, .48);
+      background:
+        repeating-linear-gradient(0deg, rgba(31, 28, 24, .055) 0 1px, transparent 1px 9px),
+        #fffaf0;
+    }
+    .artifact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .42rem 0;
+      border-bottom: 1px solid rgba(31, 28, 24, .22);
+      color: var(--ink-soft);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .artifact-row:last-child { border-bottom: 0; }
+    .artifact-row b { color: var(--ink); font-weight: 950; }
     .step-note {
-      margin-top: 1.4rem;
+      margin-top: 2rem;
       padding: 1rem 1.15rem;
-      border: 1px solid #f3e2a4;
-      border-radius: var(--radius-sm);
-      background: var(--yellow-soft);
-      color: #665200;
-      font-size: .92rem;
+      border: 2px solid var(--orange-dark);
+      background: var(--orange-soft);
+      color: #5b1b0e;
+      font-size: .95rem;
+      font-weight: 700;
+      transform: rotate(-.35deg);
     }
 
     .pricing-section {
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
       background:
-        radial-gradient(circle at 12% 12%, rgba(251, 188, 4, .16), transparent 24rem),
-        linear-gradient(180deg, #fff, #f6f9ff);
+        radial-gradient(circle at 8% 12%, rgba(255, 79, 46, .24), transparent 20rem),
+        linear-gradient(135deg, rgba(22, 71, 215, .14), transparent 52%),
+        var(--paper-warm);
     }
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2rem;
+      gap: clamp(1.1rem, 3vw, 1.8rem);
       align-items: stretch;
     }
     .price-card {
@@ -564,27 +724,38 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: clamp(1.45rem, 2.7vw, 2rem);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(255, 255, 255, .94);
-      box-shadow: var(--shadow-soft);
+      padding: clamp(1.35rem, 2.8vw, 2rem);
+      border: 3px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 9px 9px 0 rgba(31, 28, 24, .28);
+    }
+    .price-card::before {
+      content: "";
+      position: absolute;
+      inset: .62rem;
+      pointer-events: none;
+      border: 2px dashed rgba(31, 28, 24, .30);
     }
     .price-card.featured {
-      border-color: rgba(26, 115, 232, .55);
-      box-shadow: 0 24px 70px rgba(26, 115, 232, .14);
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 8px),
+        var(--blue);
+      color: var(--paper-light);
+      box-shadow: 9px 9px 0 var(--orange);
     }
+    .price-card.featured::before { border-color: rgba(251, 245, 233, .46); }
+    .price-card > * { position: relative; z-index: 1; }
     .price-badge {
       align-self: flex-start;
       margin-bottom: 1rem;
-      padding: .32rem .58rem;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-size: .74rem;
-      font-weight: 900;
-      letter-spacing: .05em;
+      padding: .34rem .58rem;
+      border: 2px solid currentColor;
+      color: inherit;
+      font-size: .76rem;
+      font-weight: 950;
+      letter-spacing: .10em;
       text-transform: uppercase;
+      transform: rotate(-1.5deg);
     }
     .price-top {
       display: flex;
@@ -593,174 +764,322 @@
       gap: 1rem;
     }
     .price {
-      color: var(--ink);
-      font-size: clamp(2.25rem, 4vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: -.05em;
+      color: inherit;
+      font-family: var(--display);
+      font-size: clamp(2.55rem, 4.6vw, 3.65rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: .95;
       white-space: nowrap;
     }
     .price small {
-      color: var(--muted);
+      font-family: var(--body);
       font-size: 1rem;
-      font-weight: 650;
-      letter-spacing: 0;
+      font-weight: 800;
     }
     .price-card ul {
       display: grid;
       gap: .72rem;
-      margin: 1.4rem 0 1.7rem;
+      margin: 1.45rem 0 1.75rem;
       padding: 0;
       list-style: none;
       color: var(--ink-soft);
+      font-weight: 650;
     }
+    .price-card.featured ul { color: #e7edff; }
     .price-card li {
       position: relative;
-      padding-left: 1.65rem;
+      padding-left: 1.55rem;
     }
     .price-card li::before {
-      content: "✓";
+      content: "";
       position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--green);
-      font-weight: 900;
+      left: .1rem;
+      top: .48rem;
+      width: .48rem;
+      height: .82rem;
+      border-right: 3px solid var(--teal);
+      border-bottom: 3px solid var(--teal);
+      transform: rotate(42deg) translateY(-50%);
     }
+    .price-card.featured li::before { border-color: var(--orange-soft); }
     .price-card .button { width: 100%; margin-top: auto; }
+    .price-card.featured .button {
+      background: var(--paper-light);
+      color: var(--blue-dark);
+    }
+    .price-card.featured .button:hover { background: var(--orange-soft); }
+    .tier-button[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      right: .45rem;
+      top: -.68rem;
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--orange-dark);
+      border-radius: 50%;
+      background: var(--paper-light);
+      box-shadow: inset 0 0 0 3px var(--orange-soft);
+      transform: rotate(3deg);
+    }
     .pricing-note {
-      margin: 1.25rem auto 0;
-      max-width: 720px;
-      color: var(--muted);
+      margin: 1.35rem auto 0;
+      max-width: 760px;
+      color: var(--ink-soft);
       text-align: center;
-      font-size: .94rem;
+      font-size: .96rem;
+      font-weight: 700;
     }
 
+    .faq-section {
+      background: var(--paper);
+    }
     .faq-list {
       display: grid;
-      gap: .85rem;
-      max-width: 850px;
+      gap: .9rem;
+      max-width: 880px;
     }
     details {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: white;
-      box-shadow: 0 8px 24px rgba(23, 35, 63, .04);
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 5px 5px 0 rgba(22, 71, 215, .20);
     }
+    details:nth-child(even) { transform: rotate(.25deg); }
+    details:nth-child(odd) { transform: rotate(-.2deg); }
     summary {
       cursor: pointer;
-      padding: 1.1rem 1.25rem;
+      padding: 1.05rem 3.2rem 1.05rem 1.15rem;
       color: var(--ink);
-      font-weight: 850;
+      font-weight: 900;
       list-style: none;
+      position: relative;
     }
     summary::-webkit-details-marker { display: none; }
+    summary::before,
     summary::after {
-      content: "+";
-      float: right;
-      color: var(--blue);
-      font-size: 1.2rem;
+      content: "";
+      position: absolute;
+      right: 1.1rem;
+      top: 50%;
+      width: 18px;
+      height: 3px;
+      background: var(--blue);
+      transition: transform .18s ease;
     }
-    details[open] summary::after { content: "–"; }
+    summary::after { transform: rotate(90deg); }
+    details[open] summary::after { transform: rotate(0deg); }
     details > div {
-      padding: 0 1.25rem 1.15rem;
-      color: var(--muted);
+      padding: 0 1.15rem 1.15rem;
+      color: var(--ink-soft);
+      font-weight: 620;
     }
 
-    .final-cta {
-      padding: clamp(2rem, 5vw, 3.4rem);
-      border: 1px solid rgba(201, 216, 246, .9);
-      border-radius: var(--radius-lg);
-      background:
-        radial-gradient(circle at 88% 10%, rgba(26, 115, 232, .16), transparent 18rem),
-        white;
-      box-shadow: var(--shadow-soft);
-      text-align: center;
+    .final-section {
+      padding-top: 0;
+      background: linear-gradient(180deg, var(--paper), var(--paper-warm));
     }
+    .final-cta {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 3px solid var(--ink);
+      background:
+        radial-gradient(circle at 90% 0%, rgba(22, 71, 215, .28), transparent 18rem),
+        repeating-linear-gradient(90deg, rgba(31, 28, 24, .045) 0 1px, transparent 1px 9px),
+        var(--orange);
+      box-shadow: 10px 10px 0 var(--blue);
+    }
+    .final-cta::before,
+    .final-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      background: radial-gradient(circle, var(--paper) 0 5px, transparent 5.8px) center/18px 24px repeat-y;
+      opacity: .9;
+    }
+    .final-cta::before { left: 0; }
+    .final-cta::after { right: 0; }
+    .final-cta h2 { max-width: 760px; }
     .final-cta p {
-      max-width: 650px;
-      margin: .85rem auto 1.35rem;
-      color: var(--muted);
+      max-width: 690px;
+      margin: 1rem 0 1.35rem;
+      color: #40150c;
+      font-weight: 750;
     }
     .final-cta .signup-panel {
-      max-width: 670px;
-      margin-inline: auto;
-      text-align: left;
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      padding: 1rem;
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 6px 6px 0 var(--ink);
     }
+    .final-cta .signup-form { grid-template-columns: minmax(0, 1fr) auto; }
 
     footer {
       padding: 2.4rem 0 3rem;
-      color: var(--muted);
+      color: var(--ink-mute);
       font-size: .9rem;
+      font-weight: 620;
     }
     .footer-inner {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 2rem;
-      border-top: 1px solid var(--line);
+      border-top: 2px solid var(--ink);
       padding-top: 1.6rem;
     }
-    .footer-inner strong { color: var(--ink); }
-    .footer-right { max-width: 460px; text-align: right; }
+    .footer-inner strong {
+      color: var(--ink);
+      font-family: var(--display);
+      font-weight: 400;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .footer-right { max-width: 500px; text-align: right; }
 
     dialog {
-      width: min(92vw, 520px);
+      width: min(92vw, 540px);
       padding: 0;
-      border: 0;
-      border-radius: 26px;
-      background: white;
-      box-shadow: 0 30px 100px rgba(13, 24, 48, .34);
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper-light);
+      box-shadow: 12px 12px 0 var(--blue), 0 30px 100px rgba(31, 28, 24, .38);
     }
-    dialog::backdrop { background: rgba(13, 24, 48, .55); backdrop-filter: blur(3px); }
-    .dialog-inner { padding: 1.4rem; }
+    dialog::backdrop { background: rgba(31, 28, 24, .62); }
+    .dialog-inner {
+      position: relative;
+      padding: 1.45rem;
+    }
+    .dialog-inner::before {
+      content: "";
+      position: absolute;
+      inset: .55rem;
+      pointer-events: none;
+      border: 2px dashed rgba(22, 71, 215, .48);
+    }
     .dialog-close {
       position: absolute;
       right: .85rem;
       top: .85rem;
+      z-index: 2;
       display: grid;
       width: 38px;
       height: 38px;
       place-items: center;
-      border: 0;
+      border: 2px solid var(--ink);
       border-radius: 50%;
-      background: #eef2f8;
+      background: var(--paper);
       color: var(--ink);
       cursor: pointer;
       font-size: 1.2rem;
+      font-weight: 900;
     }
-    .dialog-inner h2 { font-size: 1.7rem; padding-right: 2rem; }
-    .dialog-inner > p { color: var(--muted); }
-    .dialog-inner .signup-form { grid-template-columns: 1fr; }
+    .dialog-inner h2 {
+      padding-right: 2rem;
+      font-size: clamp(1.9rem, 5vw, 2.55rem);
+    }
+    .dialog-inner > p {
+      color: var(--ink-soft);
+      font-weight: 650;
+    }
+    .dialog-inner .signup-form,
+    .dialog-inner .button {
+      position: relative;
+      z-index: 1;
+    }
     .dialog-inner .button { width: 100%; }
 
-    @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .concept-wrap { max-width: 620px; margin-inline: auto; }
+    @media (max-width: 940px) {
+      .hero { background: linear-gradient(180deg, rgba(255, 79, 46, .96) 0 58%, rgba(242, 234, 216, .94) 58.2%); }
+      .hero-sheet {
+        grid-template-columns: 1fr;
+        grid-template-areas: "copy" "coupon" "workflow";
+      }
+      .signup-coupon { max-width: 620px; transform: rotate(.4deg); }
+      .gather-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .section-heading { grid-template-columns: 1fr; align-items: start; }
+      .pain-card:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
       .steps { grid-template-columns: 1fr; }
+      .steps::before {
+        left: 28px;
+        right: auto;
+        top: 4%;
+        bottom: 4%;
+        width: 3px;
+        height: auto;
+        background: repeating-linear-gradient(180deg, var(--teal) 0 11px, transparent 11px 19px);
+      }
+      .step:nth-child(n) { margin-top: 0; min-height: 0; }
       .pricing-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
       .container { width: min(100% - 28px, var(--max)); }
-      .nav { min-height: 64px; }
+      .nav { min-height: 62px; }
+      .brand { font-size: 1.05rem; }
+      .brand-mark { width: 34px; height: 34px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding-top: 3rem; }
-      .signup-form { grid-template-columns: 1fr; }
+      .hero { padding-top: 2.2rem; }
+      h1 { font-size: clamp(2.7rem, 14vw, 3.8rem); }
+      h2 { font-size: clamp(2.15rem, 11vw, 3rem); }
+      .signup-form,
+      .final-cta .signup-form { grid-template-columns: 1fr; }
       .signup-form .button { width: 100%; }
-      .pain-grid { grid-template-columns: 1fr; }
-      .concept-body { grid-template-columns: 1fr 92px; min-height: 350px; }
-      .stage-grid { gap: .55rem; }
-      .person { min-height: 98px; border-radius: 14px; }
-      .person.featured { min-height: 130px; }
-      .control-panel { padding: .6rem; gap: .45rem; }
-      .mini-card { padding: .5rem; }
-      .mini-card.question { display: none; }
+      .hero-proof { display: none; }
+      .hero-actions { display: none; }
+      .signup-coupon { padding: .78rem; }
+      .coupon-head { margin-bottom: .55rem; font-size: .68rem; }
+      .signup-form { gap: .55rem; }
+      .signup-coupon .field input[type="email"],
+      .signup-coupon .button { min-height: 46px; }
+      .signup-coupon .field input[type="email"] { padding: .66rem .78rem; }
+      .signup-coupon .button { padding: .66rem .78rem; }
+      .form-note { font-size: .8rem; line-height: 1.35; }
+      .workflow-caption { display: flex; margin-bottom: .45rem; font-size: .7rem; line-height: 1.25; }
+      .gather-board {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-flow: row;
+        gap: .45rem;
+        overflow: visible;
+        padding-bottom: 0;
+      }
+      .gather-board::before { top: 34px; height: 1px; }
+      .slip-registration { order: 1; }
+      .slip-questions { order: 2; }
+      .slip-attendance { order: 3; }
+      .slip-calendar { order: 4; }
+      .slip-reminders { order: 5; }
+      .slip-export { order: 6; }
+      .tool-slip { min-height: 68px; padding: .48rem .45rem; }
+      .tool-slip strong { font-size: .76rem; line-height: 1.05; }
+      .tool-slip span { margin-top: .3rem; font-size: .64rem; }
+      .pain-card:nth-child(n), .step, details:nth-child(n) { transform: none; }
+      .price-top { display: block; }
+      .price { margin-top: .8rem; }
+      .final-cta .signup-panel { padding: .85rem; }
       .footer-inner { display: block; }
       .footer-right { margin-top: 1.2rem; text-align: left; }
+    }
+
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 24px); }
+      .hero::before { display: none; }
+      .signup-coupon { padding: .78rem; }
+      .coupon-head { font-size: .7rem; }
+      .workflow-print { padding: .75rem; }
+      .tool-slip strong { font-size: .76rem; }
+      .price-card, .step, .pain-card { padding: 1.05rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
+      .tool-slip { transform: none; }
     }
   </style>
 </head>
@@ -785,18 +1104,20 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="container hero-grid">
+      <div class="container hero-sheet">
         <div class="hero-copy">
-          <p class="eyebrow">Waitlist open · product in validation</p>
           <h1>Run real webinars on Google Meet</h1>
           <p class="lede">Registration pages, automatic reminders, live polls and Q&amp;A, and proof of who actually showed up — without making your audience leave the Google world they already know.</p>
+          <div class="validation-stamp">Validation edition · waitlist open</div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#waitlist">Join the waitlist</a>
             <a class="button button-secondary" href="#pricing">See planned pricing</a>
           </div>
-          <p class="hero-proof">Launching soon. Early members lock founding pricing. No payment today — we are validating what to build.</p>
+          <p class="hero-proof">Validation is active. Prices shown here are hypotheses, and no payment is taken while we test what to build.</p>
+        </div>
 
-          <div class="signup-panel" id="hero-signup">
+        <aside class="signup-coupon" id="hero-signup" aria-label="Join the waitlist">
+          <div class="coupon-head" aria-hidden="true"><span>Waitlist coupon</span><span>No payment</span></div>
+          <div class="signup-panel">
             <form class="signup-form" data-location="hero" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
               <label class="field">
                 <span>Email address</span>
@@ -805,48 +1126,25 @@
               <input type="hidden" name="tier" value="none">
               <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="button button-primary" type="submit">Join the waitlist</button>
-              <p class="form-note">No spam, no product claims, no payment. Just the waitlist and one question about the event you are planning.</p>
+              <p class="form-note">No spam, no product claims, no payment — only meaningful waitlist updates while we validate.</p>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
-        </div>
+        </aside>
 
-        <div class="concept-wrap" aria-label="Concept sketch of the webinar workflow">
-          <div class="concept" aria-hidden="true">
-            <div class="concept-topbar">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-              <span class="concept-url"></span>
-            </div>
-            <div class="concept-body">
-              <div class="meet-stage">
-                <span class="live-pill">LIVE</span>
-                <div class="stage-grid">
-                  <div class="person featured"></div>
-                  <div class="person"></div>
-                  <div class="person"></div>
-                </div>
-              </div>
-              <div class="control-panel">
-                <div class="panel-title">Webinar</div>
-                <div class="mini-card">
-                  <div class="mini-label">Registered</div>
-                  <div class="mini-value">214</div>
-                </div>
-                <div class="mini-card">
-                  <div class="mini-label">Showed up</div>
-                  <div class="mini-value">68%</div>
-                  <div class="mini-bar"><i></i></div>
-                </div>
-                <div class="mini-card">
-                  <div class="mini-label">Poll responses</div>
-                  <div class="mini-value">44%</div>
-                  <div class="mini-bar mini-poll"><i></i></div>
-                </div>
-                <div class="mini-card question">“Can you share the template after the session?”</div>
-              </div>
-            </div>
+        <div class="workflow-print" aria-label="Concept sketch of scattered webinar work gathering into one workflow">
+          <div class="workflow-caption">
+            <span>Concept print, not a live product.</span>
+            <span>Scattered work → one planned workflow</span>
           </div>
-          <p class="concept-caption">Concept sketch, not a live product. We are validating whether this workflow is worth building.</p>
+          <div class="gather-board" aria-hidden="true">
+            <div class="tool-slip slip-registration"><strong>Registration page</strong><span>Before</span></div>
+            <div class="tool-slip slip-calendar"><strong>Calendar invite</strong><span>Before</span></div>
+            <div class="tool-slip slip-reminders"><strong>Automatic reminders</strong><span>Before</span></div>
+            <div class="tool-slip slip-questions"><strong>Polls + Q&amp;A</strong><span>During</span></div>
+            <div class="tool-slip slip-attendance"><strong>Attendance proof</strong><span>After</span></div>
+            <div class="tool-slip slip-export"><strong>Follow-up record</strong><span>After</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -854,11 +1152,10 @@
     <section class="pain-section" id="pain">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">The problem</p>
           <h2>You should not need three tools and a spreadsheet to run one webinar.</h2>
           <p>We mined public reviews and community threads from people using today’s event tools. Their words are remarkably consistent:</p>
         </div>
-        <div class="pain-grid">
+        <div class="pain-collage">
           <article class="pain-card">
             <h3>Registration turns into manual plumbing</h3>
             <p>Your registration form does not talk to your calendar, reminders, or attendee list.</p>
@@ -883,28 +1180,42 @@
       </div>
     </section>
 
-    <section id="how">
+    <section class="how-section" id="how">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">What we are building</p>
           <h2>One workflow before, during, and after the event.</h2>
           <p>The planned workflow is outcome-first: fewer moving parts for you, less friction for your audience, and a record you can trust afterwards.</p>
         </div>
         <div class="steps">
           <article class="step">
-            <div class="step-number">1</div>
+            <div class="step-tag">Before</div>
             <h3>Create your webinar</h3>
             <p>Registration page, confirmation emails, calendar invites, and automatic reminders. Your branding, your Google account.</p>
+            <div class="artifact" aria-hidden="true">
+              <div class="artifact-row"><span>Register</span><b>one page</b></div>
+              <div class="artifact-row"><span>Remind</span><b>automatic</b></div>
+              <div class="artifact-row"><span>Invite</span><b>calendar-ready</b></div>
+            </div>
           </article>
           <article class="step">
-            <div class="step-number">2</div>
+            <div class="step-tag">During</div>
             <h3>Go live in Meet</h3>
             <p>Your audience joins like any Meet call. Polls, moderated Q&amp;A, and engagement are designed to feel built in rather than bolted on.</p>
+            <div class="artifact" aria-hidden="true">
+              <div class="artifact-row"><span>Join</span><b>normal Meet</b></div>
+              <div class="artifact-row"><span>Ask</span><b>moderated</b></div>
+              <div class="artifact-row"><span>Answer</span><b>live polls</b></div>
+            </div>
           </article>
           <article class="step">
-            <div class="step-number">3</div>
+            <div class="step-tag">After</div>
             <h3>Know what happened</h3>
             <p>Who registered versus who showed up, how long they stayed, and what they asked — exportable and easy to use afterwards.</p>
+            <div class="artifact" aria-hidden="true">
+              <div class="artifact-row"><span>Registered</span><b>counted</b></div>
+              <div class="artifact-row"><span>Attended</span><b>verified</b></div>
+              <div class="artifact-row"><span>Questions</span><b>exportable</b></div>
+            </div>
           </article>
         </div>
         <div class="step-note"><strong>Honest status:</strong> the exact technical implementation is still being validated. This page measures whether these outcomes are worth building; it does not pretend the product already exists.</div>
@@ -914,7 +1225,6 @@
     <section class="pricing-section" id="pricing">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">Planned pricing</p>
           <h2>Simple monthly pricing. Cancel in one click — really.</h2>
           <p>These are founding-price concepts, not checkout plans. Clicking a tier tells us which price point is attractive and opens the waitlist. You cannot pay today.</p>
         </div>
@@ -934,7 +1244,7 @@
               <li>Live polls and moderated Q&amp;A</li>
               <li>Attendance summary</li>
             </ul>
-            <button class="button button-secondary tier-button" type="button" data-tier="solo">Choose Solo</button>
+            <button class="button button-secondary tier-button" type="button" data-tier="solo" aria-pressed="false">Choose Solo</button>
           </article>
 
           <article class="price-card featured">
@@ -952,18 +1262,18 @@
               <li>Paid registrations concept</li>
               <li>Attendance analytics and exportable reports</li>
             </ul>
-            <button class="button button-primary tier-button" type="button" data-tier="pro">Choose Pro</button>
+            <button class="button button-primary tier-button" type="button" data-tier="pro" aria-pressed="false">Choose Pro</button>
           </article>
         </div>
         <p class="pricing-note">Monthly billing is the point. No annual lock-in, no cancellation maze, no dark patterns. Tier clicks are experiment data — they measure interest, not purchase consent.</p>
       </div>
     </section>
 
-    <section id="faq">
+    <section class="faq-section" id="faq">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">Questions</p>
           <h2>Honest answers before you join.</h2>
+          <p>Answers stay inside the same validation rules as the rest of the page.</p>
         </div>
         <div class="faq-list">
           <details>
@@ -976,7 +1286,7 @@
           </details>
           <details>
             <summary>Will it work with my Workspace edition or free Gmail?</summary>
-            <div>It is being designed for Google accounts of all kinds. Exact edition support depends on platform capabilities currently being verified, so we will publish a clear compatibility answer before launch.</div>
+            <div>It is being designed for Google accounts of all kinds. Exact edition support depends on platform capabilities currently being verified, so we will publish a clear compatibility answer when validation ends.</div>
           </details>
           <details>
             <summary>Where does my data live?</summary>
@@ -988,7 +1298,7 @@
           </details>
           <details>
             <summary>What happens after I join the waitlist?</summary>
-            <div>You should receive a short welcome email asking one question: “What’s the event you’re planning?” After that, only meaningful validation or launch updates. No drip-feed spam.</div>
+            <div>Your interest is recorded for the validation. After that, only meaningful validation or launch updates. No drip-feed spam.</div>
           </details>
           <details>
             <summary>Is this affiliated with Google?</summary>
@@ -998,12 +1308,11 @@
       </div>
     </section>
 
-    <section id="waitlist">
+    <section class="final-section" id="waitlist">
       <div class="container">
         <div class="final-cta">
-          <p class="section-kicker">Waitlist</p>
           <h2>Want this to exist?</h2>
-          <p>Tell us with your email. We will use it only for this waitlist, the welcome question, and meaningful launch updates.</p>
+          <p>Tell us with your email. We will use it only for this waitlist and meaningful validation updates.</p>
           <div class="signup-panel">
             <form class="signup-form" data-location="footer" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
               <label class="field">
@@ -1013,7 +1322,7 @@
               <input type="hidden" name="tier" value="none">
               <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="button button-primary" type="submit">Join the waitlist</button>
-              <p class="form-note">No cookies, no payment, no claim that the product is already built.</p>
+              <p class="form-note">No cookies or payment, and no claim that the product is already built.</p>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -1026,7 +1335,7 @@
     <div class="container footer-inner">
       <div>
         <strong>MeetWebinar</strong><br>
-        Built by people who run webinars. No dark patterns, no annual lock-in, cancel in one click.
+        Built by people who run webinars. The intended product principles are no dark patterns, no annual lock-in, and one-click cancellation.
       </div>
       <div class="footer-right">
         Independent validation project. Not affiliated with or endorsed by Google. “Google Meet” is a trademark of Google LLC.<br>
@@ -1039,7 +1348,7 @@
     <div class="dialog-inner">
       <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
       <h2 id="tier-dialog-title">Join the waitlist</h2>
-      <p id="tier-dialog-copy">This tier is not available yet. Join the waitlist and, if we launch it, early members lock this founding price.</p>
+      <p id="tier-dialog-copy">This tier is a price hypothesis, not an available plan. Join the waitlist to record interest in it. You cannot pay today.</p>
       <form class="signup-form" data-location="pricing-modal" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
         <label class="field">
           <span>Email address</span>
@@ -1244,6 +1553,18 @@
 
       function wireSignupForms() {
         document.querySelectorAll('form.signup-form').forEach(function (form) {
+          var emailField = form.querySelector('input[type="email"]');
+          if (emailField) {
+            emailField.addEventListener('invalid', function (event) {
+              event.preventDefault();
+              setStatus(form, 'Enter a valid email address to join the waitlist.', 'error');
+              emailField.focus();
+            });
+            emailField.addEventListener('input', function () {
+              var status = form.querySelector('.form-status');
+              if (status && status.dataset.tone === 'error') setStatus(form, '', '');
+            });
+          }
           form.addEventListener('submit', function (event) {
             event.preventDefault();
             var emailInput = form.querySelector('input[type="email"]');
@@ -1271,7 +1592,7 @@
             trackEvent('signup_submit', { tier: payload.tier, location: payload.location });
 
             submitSignup(payload).then(function () {
-              setStatus(form, 'You are on the waitlist. Watch for the welcome email — it asks one short question.', 'success');
+              setStatus(form, 'You are on the waitlist. Thank you — your interest has been recorded.', 'success');
               form.reset();
               var tierInput = form.querySelector('[data-tier-input]');
               if (tierInput) tierInput.value = 'none';
@@ -1304,9 +1625,15 @@
           button.addEventListener('click', function () {
             var tier = button.dataset.tier || 'none';
             trackEvent('tier_click', { tier: tier, location: 'pricing' });
+            document.querySelectorAll('.tier-button').forEach(function (other) {
+              var selected = other === button;
+              other.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
             if (tierInput) tierInput.value = tier;
             if (title) title.textContent = 'Join the waitlist for ' + (tierNames[tier] || 'this tier');
-            if (copy) copy.textContent = 'This tier is not available yet. Join the waitlist and, if we launch it, early members lock this founding price. You cannot pay today.';
+            if (copy) copy.textContent = 'This tier is a price hypothesis, not an available plan. Join the waitlist to record interest in it. You cannot pay today.';
+            var modalForm = dialog.querySelector('form.signup-form');
+            if (modalForm) setStatus(modalForm, '', '');
             if (typeof dialog.showModal === 'function') {
               dialog.showModal();
               var email = dialog.querySelector('input[type="email"]');
