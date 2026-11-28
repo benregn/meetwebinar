@@ -1277,7 +1277,7 @@
               if (tierInput) tierInput.value = 'none';
               var dialog = document.getElementById('tier-dialog');
               if (dialog && dialog.open && form.dataset.location === 'pricing-modal') {
-                window.setTimeout(function () { dialog.close(); }, 1800);
+                window.setTimeout(function () { dialog.close(); }, 4500);
               }
             }).catch(function (error) {
               setStatus(form, error.message || 'Something went wrong. Please try again.', 'error');
