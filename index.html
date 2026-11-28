@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetWebinar — Run real webinars on Google Meet</title>
+  <meta name="description" content="Join the waitlist for a professional webinar workflow for Google Meet: registration, reminders, live engagement, and attendance proof.">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="MeetWebinar — Run real webinars on Google Meet">
+  <meta property="og:description" content="Registration, reminders, live polls and Q&A, and proof of who actually showed up. Join the waitlist.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a73e8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='white'%3EMW%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #17233f;
+      --ink-soft: #31405f;
+      --muted: #61708a;
+      --line: #dce5f2;
+      --paper: #ffffff;
+      --wash: #f5f8fd;
+      --blue: #1a73e8;
+      --blue-dark: #1557b0;
+      --blue-soft: #e8f0fe;
+      --green: #188038;
+      --green-soft: #e6f4ea;
+      --yellow: #fbbc04;
+      --yellow-soft: #fef7e0;
+      --red: #d93025;
+      --shadow: 0 24px 70px rgba(23, 35, 63, .13);
+      --shadow-soft: 0 14px 40px rgba(23, 35, 63, .09);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(26, 115, 232, .12), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(24, 128, 56, .10), transparent 28rem),
+        linear-gradient(180deg, #fbfdff 0%, #f7faff 48%, #ffffff 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    img, svg { max-width: 100%; }
+    button, input { font: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -10rem;
+      z-index: 20;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(220, 229, 242, .78);
+      background: rgba(251, 253, 255, .84);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      text-decoration: none;
+      font-size: 1.12rem;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), #6c8cff 62%, #8cc7ff);
+      box-shadow: 0 9px 22px rgba(26, 115, 232, .22);
+      font-size: .78rem;
+      letter-spacing: -.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(.7rem, 2vw, 1.6rem);
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: .64rem 1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff !important;
+      font-weight: 750;
+      box-shadow: 0 10px 24px rgba(23, 35, 63, .16);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(4.2rem, 8vw, 7rem) 0 clamp(3.8rem, 7vw, 6rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .88fr);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5rem);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0 0 1.2rem;
+      padding: .42rem .72rem;
+      border: 1px solid #c9d8f6;
+      border-radius: 999px;
+      background: rgba(232, 240, 254, .72);
+      color: var(--blue-dark);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(24, 128, 56, .12);
+    }
+    h1, h2, h3 { line-height: 1.06; margin: 0; letter-spacing: -.045em; }
+    h1 {
+      max-width: 780px;
+      font-size: clamp(2.75rem, 6.7vw, 5.8rem);
+    }
+    h2 {
+      font-size: clamp(2rem, 4.3vw, 3.45rem);
+    }
+    h3 { font-size: 1.25rem; }
+    .hero-copy > p.lede {
+      max-width: 710px;
+      margin: 1.35rem 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(1.08rem, 2vw, 1.34rem);
+      line-height: 1.48;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .9rem;
+      margin-top: 1.7rem;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 52px;
+      padding: .88rem 1.2rem;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button:active { transform: translateY(0); }
+    .button-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 14px 28px rgba(26, 115, 232, .24);
+    }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .8);
+      color: var(--ink);
+    }
+    .button-secondary:hover { box-shadow: var(--shadow-soft); }
+    .hero-proof {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .signup-panel {
+      margin-top: 1.55rem;
+      padding: 1rem;
+      border: 1px solid rgba(201, 216, 246, .95);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow-soft);
+    }
+    .signup-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .7rem;
+      align-items: start;
+    }
+    .field {
+      display: grid;
+      gap: .35rem;
+      min-width: 0;
+    }
+    .field span {
+      color: var(--ink-soft);
+      font-size: .82rem;
+      font-weight: 750;
+    }
+    .field input[type="email"] {
+      width: 100%;
+      min-height: 52px;
+      padding: .85rem 1rem;
+      border: 1px solid #c8d3e4;
+      border-radius: 999px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field input[type="email"]:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(26, 115, 232, .12);
+    }
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    .hp-field {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .form-note, .form-status {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .form-status { min-height: 1.3em; font-weight: 700; }
+    .form-status[data-tone="error"] { color: var(--red); }
+    .form-status[data-tone="success"] { color: var(--green); }
+
+    .concept-wrap {
+      position: relative;
+    }
+    .concept-caption {
+      margin: .85rem 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+    .concept {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(205, 218, 238, .95);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: var(--shadow);
+    }
+    .concept-topbar {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      height: 44px;
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--line);
+      background: #f7f9fd;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+    .concept-url {
+      flex: 1;
+      height: 24px;
+      margin-left: .35rem;
+      border-radius: 999px;
+      background: #edf1f7;
+    }
+    .concept-body {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      min-height: 405px;
+    }
+    .meet-stage {
+      position: relative;
+      padding: 1.3rem;
+      background:
+        linear-gradient(135deg, rgba(23, 35, 63, .96), rgba(38, 54, 88, .94)),
+        var(--ink);
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .8rem;
+      height: 100%;
+    }
+    .person {
+      position: relative;
+      overflow: hidden;
+      min-height: 128px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #425070, #2c3856);
+    }
+    .person::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 28%;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.26);
+    }
+    .person::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -34px;
+      width: 112px;
+      height: 90px;
+      border-radius: 60px 60px 0 0;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.19);
+    }
+    .person.featured {
+      grid-column: 1 / -1;
+      min-height: 160px;
+      background: linear-gradient(145deg, #4c6cb3, #263b68);
+    }
+    .live-pill {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      z-index: 1;
+      padding: .34rem .58rem;
+      border-radius: 999px;
+      background: rgba(217, 48, 37, .95);
+      color: white;
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      padding: .85rem;
+      border-left: 1px solid var(--line);
+      background: #fbfcff;
+    }
+    .panel-title {
+      color: var(--ink-soft);
+      font-size: .69rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .mini-card {
+      padding: .62rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 6px 16px rgba(23, 35, 63, .05);
+    }
+    .mini-label {
+      color: var(--muted);
+      font-size: .64rem;
+      font-weight: 800;
+    }
+    .mini-value {
+      margin-top: .1rem;
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 900;
+    }
+    .mini-bar {
+      height: 6px;
+      margin-top: .45rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7edf6;
+    }
+    .mini-bar i {
+      display: block;
+      width: 68%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+    .mini-poll i { width: 44%; background: var(--blue); }
+    .mini-card.question {
+      min-height: 66px;
+      color: var(--ink-soft);
+      font-size: .66rem;
+      line-height: 1.35;
+    }
+
+    section { padding: clamp(3.7rem, 7vw, 6.2rem) 0; }
+    .section-heading {
+      max-width: 780px;
+      margin-bottom: clamp(1.8rem, 4vw, 3rem);
+    }
+    .section-kicker {
+      margin: 0 0 .75rem;
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .section-heading p {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .pain-section {
+      background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(232,240,254,.34));
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .pain-card {
+      position: relative;
+      padding: clamp(1.25rem, 2.4vw, 1.7rem);
+      border: 1px solid rgba(220, 229, 242, .95);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 10px 30px rgba(23, 35, 63, .06);
+    }
+    .pain-card::before {
+      content: "";
+      position: absolute;
+      left: 1.35rem;
+      top: 0;
+      width: 44px;
+      height: 4px;
+      border-radius: 0 0 999px 999px;
+      background: var(--blue);
+    }
+    .pain-card:nth-child(2)::before { background: var(--yellow); }
+    .pain-card:nth-child(3)::before { background: var(--red); }
+    .pain-card:nth-child(4)::before { background: var(--green); }
+    .pain-card h3 { margin-bottom: .65rem; }
+    .pain-card p { margin: 0; color: var(--muted); }
+    .pain-card blockquote {
+      margin: 1rem 0 0;
+      padding-left: .9rem;
+      border-left: 3px solid var(--blue-soft);
+      color: var(--ink-soft);
+      font-size: .95rem;
+      font-weight: 700;
+    }
+    .quote-source {
+      display: block;
+      margin-top: .35rem;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 500;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      counter-reset: steps;
+    }
+    .step {
+      position: relative;
+      padding: 1.55rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: white;
+      box-shadow: 0 12px 34px rgba(23, 35, 63, .06);
+    }
+    .step-number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 1.2rem;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 900;
+    }
+    .step p { color: var(--muted); }
+    .step-note {
+      margin-top: 1.4rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid #f3e2a4;
+      border-radius: var(--radius-sm);
+      background: var(--yellow-soft);
+      color: #665200;
+      font-size: .92rem;
+    }
+
+    .pricing-section {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(251, 188, 4, .16), transparent 24rem),
+        linear-gradient(180deg, #fff, #f6f9ff);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: clamp(1.45rem, 2.7vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .94);
+      box-shadow: var(--shadow-soft);
+    }
+    .price-card.featured {
+      border-color: rgba(26, 115, 232, .55);
+      box-shadow: 0 24px 70px rgba(26, 115, 232, .14);
+    }
+    .price-badge {
+      align-self: flex-start;
+      margin-bottom: 1rem;
+      padding: .32rem .58rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .price-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .price {
+      color: var(--ink);
+      font-size: clamp(2.25rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -.05em;
+      white-space: nowrap;
+    }
+    .price small {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+    .price-card ul {
+      display: grid;
+      gap: .72rem;
+      margin: 1.4rem 0 1.7rem;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+    }
+    .price-card li {
+      position: relative;
+      padding-left: 1.65rem;
+    }
+    .price-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 900;
+    }
+    .price-card .button { width: 100%; margin-top: auto; }
+    .pricing-note {
+      margin: 1.25rem auto 0;
+      max-width: 720px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .94rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: .85rem;
+      max-width: 850px;
+    }
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: white;
+      box-shadow: 0 8px 24px rgba(23, 35, 63, .04);
+    }
+    summary {
+      cursor: pointer;
+      padding: 1.1rem 1.25rem;
+      color: var(--ink);
+      font-weight: 850;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      float: right;
+      color: var(--blue);
+      font-size: 1.2rem;
+    }
+    details[open] summary::after { content: "–"; }
+    details > div {
+      padding: 0 1.25rem 1.15rem;
+      color: var(--muted);
+    }
+
+    .final-cta {
+      padding: clamp(2rem, 5vw, 3.4rem);
+      border: 1px solid rgba(201, 216, 246, .9);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 88% 10%, rgba(26, 115, 232, .16), transparent 18rem),
+        white;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .final-cta p {
+      max-width: 650px;
+      margin: .85rem auto 1.35rem;
+      color: var(--muted);
+    }
+    .final-cta .signup-panel {
+      max-width: 670px;
+      margin-inline: auto;
+      text-align: left;
+    }
+
+    footer {
+      padding: 2.4rem 0 3rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.6rem;
+    }
+    .footer-inner strong { color: var(--ink); }
+    .footer-right { max-width: 460px; text-align: right; }
+
+    dialog {
+      width: min(92vw, 520px);
+      padding: 0;
+      border: 0;
+      border-radius: 26px;
+      background: white;
+      box-shadow: 0 30px 100px rgba(13, 24, 48, .34);
+    }
+    dialog::backdrop { background: rgba(13, 24, 48, .55); backdrop-filter: blur(3px); }
+    .dialog-inner { padding: 1.4rem; }
+    .dialog-close {
+      position: absolute;
+      right: .85rem;
+      top: .85rem;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #eef2f8;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .dialog-inner h2 { font-size: 1.7rem; padding-right: 2rem; }
+    .dialog-inner > p { color: var(--muted); }
+    .dialog-inner .signup-form { grid-template-columns: 1fr; }
+    .dialog-inner .button { width: 100%; }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .concept-wrap { max-width: 620px; margin-inline: auto; }
+      .steps { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav { min-height: 64px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding-top: 3rem; }
+      .signup-form { grid-template-columns: 1fr; }
+      .signup-form .button { width: 100%; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .concept-body { grid-template-columns: 1fr 92px; min-height: 350px; }
+      .stage-grid { gap: .55rem; }
+      .person { min-height: 98px; border-radius: 14px; }
+      .person.featured { min-height: 130px; }
+      .control-panel { padding: .6rem; gap: .45rem; }
+      .mini-card { padding: .5rem; }
+      .mini-card.question { display: none; }
+      .footer-inner { display: block; }
+      .footer-right { margin-top: 1.2rem; text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="MeetWebinar home">
+        <span class="brand-mark" aria-hidden="true">MW</span>
+        <span>MeetWebinar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#pain">Why</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#waitlist">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Waitlist open · product in validation</p>
+          <h1>Run real webinars on Google Meet</h1>
+          <p class="lede">Registration pages, automatic reminders, live polls and Q&amp;A, and proof of who actually showed up — without making your audience leave the Google world they already know.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#waitlist">Join the waitlist</a>
+            <a class="button button-secondary" href="#pricing">See planned pricing</a>
+          </div>
+          <p class="hero-proof">Launching soon. Early members lock founding pricing. No payment today — we are validating what to build.</p>
+
+          <div class="signup-panel" id="hero-signup">
+            <form class="signup-form" data-location="hero" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
+              <label class="field">
+                <span>Email address</span>
+                <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+              </label>
+              <input type="hidden" name="tier" value="none">
+              <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="button button-primary" type="submit">Join the waitlist</button>
+              <p class="form-note">No spam, no product claims, no payment. Just the waitlist and one question about the event you are planning.</p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="concept-wrap" aria-label="Concept sketch of the webinar workflow">
+          <div class="concept" aria-hidden="true">
+            <div class="concept-topbar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="concept-url"></span>
+            </div>
+            <div class="concept-body">
+              <div class="meet-stage">
+                <span class="live-pill">LIVE</span>
+                <div class="stage-grid">
+                  <div class="person featured"></div>
+                  <div class="person"></div>
+                  <div class="person"></div>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="panel-title">Webinar</div>
+                <div class="mini-card">
+                  <div class="mini-label">Registered</div>
+                  <div class="mini-value">214</div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-label">Showed up</div>
+                  <div class="mini-value">68%</div>
+                  <div class="mini-bar"><i></i></div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-label">Poll responses</div>
+                  <div class="mini-value">44%</div>
+                  <div class="mini-bar mini-poll"><i></i></div>
+                </div>
+                <div class="mini-card question">“Can you share the template after the session?”</div>
+              </div>
+            </div>
+          </div>
+          <p class="concept-caption">Concept sketch, not a live product. We are validating whether this workflow is worth building.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pain-section" id="pain">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">The problem</p>
+          <h2>You should not need three tools and a spreadsheet to run one webinar.</h2>
+          <p>We mined public reviews and community threads from people using today’s event tools. Their words are remarkably consistent:</p>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <h3>Registration turns into manual plumbing</h3>
+            <p>Your registration form does not talk to your calendar, reminders, or attendee list.</p>
+            <blockquote>“It only created more work for me in the end.”<span class="quote-source">Host reviewing current registration tooling</span></blockquote>
+          </article>
+          <article class="pain-card">
+            <h3>Questions drown while you present</h3>
+            <p>Chat, Q&amp;A, polls, and moderation compete for the same slice of attention.</p>
+            <blockquote>“We regularly see 100+ questions come in through the typed-in Q&amp;A.”<span class="quote-source">Host running 500-attendee webinars</span></blockquote>
+          </article>
+          <article class="pain-card">
+            <h3>Attendance proof is mysteriously hard</h3>
+            <p>Afterwards, you cannot confidently tell who registered, who showed up, or how long they stayed.</p>
+            <blockquote>“Why are they listed if they didn’t actually attend?”<span class="quote-source">Host trying to reconcile attendance reports</span></blockquote>
+          </article>
+          <article class="pain-card">
+            <h3>The professional tools price out individuals</h3>
+            <p>The “serious” webinar stack can cost hundreds per month and assumes a team of people.</p>
+            <blockquote>“Maybe 8 bucks a month? There’s no option to pay monthly, just annually.”<span class="quote-source">Educator evaluating current engagement tooling</span></blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">What we are building</p>
+          <h2>One workflow before, during, and after the event.</h2>
+          <p>The planned workflow is outcome-first: fewer moving parts for you, less friction for your audience, and a record you can trust afterwards.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Create your webinar</h3>
+            <p>Registration page, confirmation emails, calendar invites, and automatic reminders. Your branding, your Google account.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Go live in Meet</h3>
+            <p>Your audience joins like any Meet call. Polls, moderated Q&amp;A, and engagement are designed to feel built in rather than bolted on.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Know what happened</h3>
+            <p>Who registered versus who showed up, how long they stayed, and what they asked — exportable and easy to use afterwards.</p>
+          </article>
+        </div>
+        <div class="step-note"><strong>Honest status:</strong> the exact technical implementation is still being validated. This page measures whether these outcomes are worth building; it does not pretend the product already exists.</div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Planned pricing</p>
+          <h2>Simple monthly pricing. Cancel in one click — really.</h2>
+          <p>These are founding-price concepts, not checkout plans. Clicking a tier tells us which price point is attractive and opens the waitlist. You cannot pay today.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-top">
+              <div>
+                <div class="price-badge">Solo</div>
+                <h3>For occasional webinars</h3>
+              </div>
+              <div class="price">$15<small>/mo</small></div>
+            </div>
+            <ul>
+              <li>2 events per month</li>
+              <li>Up to 100 attendees</li>
+              <li>Registration pages and automatic reminders</li>
+              <li>Live polls and moderated Q&amp;A</li>
+              <li>Attendance summary</li>
+            </ul>
+            <button class="button button-secondary tier-button" type="button" data-tier="solo">Choose Solo</button>
+          </article>
+
+          <article class="price-card featured">
+            <div class="price-top">
+              <div>
+                <div class="price-badge">Pro</div>
+                <h3>For professional hosts</h3>
+              </div>
+              <div class="price">$35<small>/mo</small></div>
+            </div>
+            <ul>
+              <li>Unlimited events</li>
+              <li>Up to 500 attendees</li>
+              <li>Everything in Solo</li>
+              <li>Paid registrations concept</li>
+              <li>Attendance analytics and exportable reports</li>
+            </ul>
+            <button class="button button-primary tier-button" type="button" data-tier="pro">Choose Pro</button>
+          </article>
+        </div>
+        <p class="pricing-note">Monthly billing is the point. No annual lock-in, no cancellation maze, no dark patterns. Tier clicks are experiment data — they measure interest, not purchase consent.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Questions</p>
+          <h2>Honest answers before you join.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is this available today?</summary>
+            <div>No. We are validating demand and technical feasibility. Joining the waitlist says “this is worth building”; it does not create an account or charge you.</div>
+          </details>
+          <details>
+            <summary>Do attendees need to install anything?</summary>
+            <div>The design goal is no attendee install: your audience should join a normal Meet call. The exact supported surfaces are part of the technical validation happening now.</div>
+          </details>
+          <details>
+            <summary>Will it work with my Workspace edition or free Gmail?</summary>
+            <div>It is being designed for Google accounts of all kinds. Exact edition support depends on platform capabilities currently being verified, so we will publish a clear compatibility answer before launch.</div>
+          </details>
+          <details>
+            <summary>Where does my data live?</summary>
+            <div>The design goal is portable, Google-friendly data rather than another silo. Exportability is a core requirement, not an afterthought.</div>
+          </details>
+          <details>
+            <summary>Can I charge for my webinar?</summary>
+            <div>Paid registrations are part of the Pro concept we are testing. We are measuring demand before making a launch commitment.</div>
+          </details>
+          <details>
+            <summary>What happens after I join the waitlist?</summary>
+            <div>You should receive a short welcome email asking one question: “What’s the event you’re planning?” After that, only meaningful validation or launch updates. No drip-feed spam.</div>
+          </details>
+          <details>
+            <summary>Is this affiliated with Google?</summary>
+            <div>No. MeetWebinar is an independent project exploring a webinar workflow around Google Meet. Google Meet is a trademark of Google.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist">
+      <div class="container">
+        <div class="final-cta">
+          <p class="section-kicker">Waitlist</p>
+          <h2>Want this to exist?</h2>
+          <p>Tell us with your email. We will use it only for this waitlist, the welcome question, and meaningful launch updates.</p>
+          <div class="signup-panel">
+            <form class="signup-form" data-location="footer" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
+              <label class="field">
+                <span>Email address</span>
+                <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+              </label>
+              <input type="hidden" name="tier" value="none">
+              <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="button button-primary" type="submit">Join the waitlist</button>
+              <p class="form-note">No cookies, no payment, no claim that the product is already built.</p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>MeetWebinar</strong><br>
+        Built by people who run webinars. No dark patterns, no annual lock-in, cancel in one click.
+      </div>
+      <div class="footer-right">
+        Independent validation project. Not affiliated with or endorsed by Google. “Google Meet” is a trademark of Google LLC.<br>
+        Privacy-respecting measurement: event counts only; no advertising trackers and no cookie banner needed.
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="tier-dialog" aria-labelledby="tier-dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+      <h2 id="tier-dialog-title">Join the waitlist</h2>
+      <p id="tier-dialog-copy">This tier is not available yet. Join the waitlist and, if we launch it, early members lock this founding price.</p>
+      <form class="signup-form" data-location="pricing-modal" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
+        <label class="field">
+          <span>Email address</span>
+          <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        </label>
+        <input type="hidden" name="tier" value="none" data-tier-input>
+        <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button button-primary" type="submit">Join the waitlist</button>
+        <p class="form-note">No payment today. Tier interest is recorded as experiment data.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Filled in at deploy time. Supported values:
+      // - Google Apps Script web app URL (signup + detailed event log)
+      // - FormsList /f/{hash} endpoint (signup capture only)
+      var FORM_ENDPOINT = 'https://formslist.com/f/kccIEQuvdV9h';
+      var APPS_SCRIPT_EVENT_ENDPOINT = '';
+
+      var search = new URLSearchParams(window.location.search);
+      var localHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(window.location.hostname);
+      var testMode = localHost || search.has('test') || search.has('debug');
+      var tallyTopic = testMode ? 'meetwebinar-e4-local-test' : 'meetwebinar-e4-live-x7k2q';
+      var sessionKey = 'mw_e4_session';
+      var sessionId = null;
+
+      try {
+        sessionId = window.sessionStorage.getItem(sessionKey);
+        if (!sessionId) {
+          sessionId = 's_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+          window.sessionStorage.setItem(sessionKey, sessionId);
+        }
+      } catch (error) {
+        sessionId = 's_unavailable';
+      }
+
+      function oncePerSession(key) {
+        try {
+          if (window.sessionStorage.getItem(key)) return false;
+          window.sessionStorage.setItem(key, '1');
+          return true;
+        } catch (error) {
+          return true;
+        }
+      }
+
+      function metricName(eventName, props) {
+        if (eventName === 'tier_click' && props && props.tier) return 'tier_click_' + props.tier;
+        if (eventName === 'signup_submit' && props && props.tier && props.tier !== 'none') return 'signup_submit_' + props.tier;
+        return eventName;
+      }
+
+      function incrementTally(metric) {
+        var url = 'https://tally.legible.sh/' + encodeURIComponent(tallyTopic) + '/' + encodeURIComponent(metric);
+        try {
+          if (navigator.sendBeacon && navigator.sendBeacon(url, '+1')) return;
+        } catch (error) {}
+        try {
+          fetch(url, { method: 'POST', body: '+1', keepalive: true, mode: 'cors', credentials: 'omit' }).catch(function () {});
+        } catch (error) {}
+      }
+
+      function detailedEvent(eventName, props) {
+        if (!APPS_SCRIPT_EVENT_ENDPOINT) return;
+        var params = new URLSearchParams();
+        params.set('kind', 'event');
+        params.set('event', eventName);
+        params.set('session_id', sessionId || '');
+        params.set('page', window.location.pathname + window.location.search);
+        params.set('referrer', document.referrer || '');
+        params.set('viewport', String(window.innerWidth || ''));
+        params.set('test_mode', testMode ? '1' : '0');
+        Object.keys(props || {}).forEach(function (key) {
+          if (props[key] !== undefined && props[key] !== null) params.set(key, String(props[key]));
+        });
+        var body = params.toString();
+        try {
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: 'application/x-www-form-urlencoded;charset=UTF-8' });
+            if (navigator.sendBeacon(APPS_SCRIPT_EVENT_ENDPOINT, blob)) return;
+          }
+        } catch (error) {}
+        try {
+          fetch(APPS_SCRIPT_EVENT_ENDPOINT, {
+            method: 'POST',
+            mode: 'no-cors',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: body,
+            keepalive: true
+          }).catch(function () {});
+        } catch (error) {}
+      }
+
+      function trackEvent(eventName, props) {
+        props = props || {};
+        incrementTally(metricName(eventName, props));
+        if (eventName === 'tier_click') incrementTally('tier_click');
+        if (eventName === 'signup_submit') incrementTally('signup_submit');
+        detailedEvent(eventName, props);
+        if (testMode && window.console) console.info('[measure]', eventName, props);
+      }
+
+      function setStatus(form, message, tone) {
+        var status = form.querySelector('.form-status');
+        if (!status) return;
+        status.textContent = message || '';
+        status.dataset.tone = tone || '';
+      }
+
+      function formPayload(form) {
+        var data = new FormData(form);
+        return {
+          email: String(data.get('email') || '').trim(),
+          tier: String(data.get('tier') || 'none'),
+          location: form.dataset.location || 'unknown',
+          gotcha: String(data.get('_gotcha') || ''),
+          page: window.location.href,
+          referrer: document.referrer || '',
+          submitted_at: new Date().toISOString()
+        };
+      }
+
+      function submitToAppsScript(payload) {
+        var params = new URLSearchParams();
+        params.set('kind', 'signup');
+        params.set('email', payload.email);
+        params.set('tier', payload.tier);
+        params.set('source', payload.location);
+        params.set('page', payload.page);
+        params.set('referrer', payload.referrer);
+        params.set('submitted_at', payload.submitted_at);
+        params.set('session_id', sessionId || '');
+        params.set('test_mode', testMode ? '1' : '0');
+        params.set('_gotcha', payload.gotcha);
+        return fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: params.toString()
+        }).then(function () {
+          // Apps Script web apps do not expose a readable CORS response. An opaque
+          // completion means the POST was transported; the Sheet remains the source of truth.
+          return { ok: true, opaque: true };
+        });
+      }
+
+      function submitToFormsList(payload) {
+        return fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email: payload.email,
+            tier: payload.tier,
+            source: payload.location,
+            page: payload.page,
+            referrer: payload.referrer,
+            submitted_at: payload.submitted_at,
+            session_id: sessionId || '',
+            test_mode: testMode ? '1' : '0',
+            _gotcha: payload.gotcha,
+            _subject: 'MeetWebinar waitlist signup'
+          })
+        }).then(function (response) {
+          return response.json().catch(function () { return { ok: response.ok }; }).then(function (json) {
+            if (!response.ok || json.ok === false) {
+              var message = json && json.errors && json.errors[0] && json.errors[0].message;
+              throw new Error(message || 'The signup service rejected the submission.');
+            }
+            return json;
+          });
+        });
+      }
+
+      function submitSignup(payload) {
+        if (!FORM_ENDPOINT) {
+          if (testMode) return Promise.resolve({ ok: true, simulated: true });
+          return Promise.reject(new Error('Signup endpoint is not configured.'));
+        }
+        if (/script\.google(?:usercontent)?\.com/.test(FORM_ENDPOINT)) return submitToAppsScript(payload);
+        return submitToFormsList(payload);
+      }
+
+      function wireSignupForms() {
+        document.querySelectorAll('form.signup-form').forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var emailInput = form.querySelector('input[type="email"]');
+            var payload = formPayload(form);
+
+            if (payload.gotcha) {
+              setStatus(form, 'Thanks — you are on the list.', 'success');
+              form.reset();
+              return;
+            }
+            if (!emailInput || !emailInput.checkValidity() || !payload.email) {
+              setStatus(form, 'Enter a valid email address to join the waitlist.', 'error');
+              if (emailInput) emailInput.focus();
+              return;
+            }
+
+            var button = form.querySelector('button[type="submit"]');
+            if (button) {
+              button.disabled = true;
+              button.dataset.originalText = button.textContent;
+              button.textContent = 'Joining…';
+            }
+            setStatus(form, '', '');
+
+            trackEvent('signup_submit', { tier: payload.tier, location: payload.location });
+
+            submitSignup(payload).then(function () {
+              setStatus(form, 'You are on the waitlist. Watch for the welcome email — it asks one short question.', 'success');
+              form.reset();
+              var tierInput = form.querySelector('[data-tier-input]');
+              if (tierInput) tierInput.value = 'none';
+              var dialog = document.getElementById('tier-dialog');
+              if (dialog && dialog.open && form.dataset.location === 'pricing-modal') {
+                window.setTimeout(function () { dialog.close(); }, 1800);
+              }
+            }).catch(function (error) {
+              setStatus(form, error.message || 'Something went wrong. Please try again.', 'error');
+            }).finally(function () {
+              if (button) {
+                button.disabled = false;
+                button.textContent = button.dataset.originalText || 'Join the waitlist';
+              }
+            });
+          });
+        });
+      }
+
+      function wireTierDialog() {
+        var dialog = document.getElementById('tier-dialog');
+        if (!dialog) return;
+        var title = document.getElementById('tier-dialog-title');
+        var copy = document.getElementById('tier-dialog-copy');
+        var tierInput = dialog.querySelector('[data-tier-input]');
+        var close = dialog.querySelector('.dialog-close');
+        var tierNames = { solo: 'Solo — $15/mo', pro: 'Pro — $35/mo' };
+
+        document.querySelectorAll('.tier-button').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var tier = button.dataset.tier || 'none';
+            trackEvent('tier_click', { tier: tier, location: 'pricing' });
+            if (tierInput) tierInput.value = tier;
+            if (title) title.textContent = 'Join the waitlist for ' + (tierNames[tier] || 'this tier');
+            if (copy) copy.textContent = 'This tier is not available yet. Join the waitlist and, if we launch it, early members lock this founding price. You cannot pay today.';
+            if (typeof dialog.showModal === 'function') {
+              dialog.showModal();
+              var email = dialog.querySelector('input[type="email"]');
+              if (email) window.setTimeout(function () { email.focus(); }, 60);
+            }
+          });
+        });
+
+        if (close) close.addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (event) {
+          var rect = dialog.getBoundingClientRect();
+          var inDialog = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+          if (!inDialog) dialog.close();
+        });
+      }
+
+      function wirePricingView() {
+        var pricing = document.getElementById('pricing');
+        if (!pricing) return;
+        function fire() {
+          if (!oncePerSession('mw_pricing_viewed')) return;
+          trackEvent('pricing_view', { location: 'pricing' });
+        }
+        if (!('IntersectionObserver' in window)) {
+          fire();
+          return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              fire();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.28 });
+        observer.observe(pricing);
+      }
+
+      function wireNavForms() {
+        document.querySelectorAll('a[href="#waitlist"]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            var input = document.querySelector('#waitlist input[type="email"]');
+            if (input) window.setTimeout(function () { input.focus({ preventScroll: true }); }, 650);
+          });
+        });
+      }
+
+      if (oncePerSession('mw_page_viewed')) {
+        trackEvent('page_view', { location: 'landing' });
+      }
+      wireSignupForms();
+      wireTierDialog();
+      wirePricingView();
+      wireNavForms();
+    })();
+  </script>
+</body>
+</html>
