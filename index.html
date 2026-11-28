@@ -1068,6 +1068,8 @@
       var localHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(window.location.hostname);
       var testMode = localHost || search.has('test') || search.has('debug');
       var tallyTopic = testMode ? 'meetwebinar-e4-local-test' : 'meetwebinar-e4-live-x7k2q';
+      var rawChannel = search.get('utm_source') || (search.has('gclid') ? 'google' : 'direct');
+      var channel = String(rawChannel).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'direct';
       var sessionKey = 'mw_e4_session';
       var sessionId = null;
 
@@ -1117,6 +1119,7 @@
         params.set('referrer', document.referrer || '');
         params.set('viewport', String(window.innerWidth || ''));
         params.set('test_mode', testMode ? '1' : '0');
+        params.set('channel', channel);
         Object.keys(props || {}).forEach(function (key) {
           if (props[key] !== undefined && props[key] !== null) params.set(key, String(props[key]));
         });
@@ -1141,9 +1144,17 @@
 
       function trackEvent(eventName, props) {
         props = props || {};
-        incrementTally(metricName(eventName, props));
-        if (eventName === 'tier_click') incrementTally('tier_click');
-        if (eventName === 'signup_submit') incrementTally('signup_submit');
+        var metric = metricName(eventName, props);
+        incrementTally(metric);
+        incrementTally(metric + '_' + channel);
+        if (eventName === 'tier_click') {
+          incrementTally('tier_click');
+          incrementTally('tier_click_' + channel);
+        }
+        if (eventName === 'signup_submit') {
+          incrementTally('signup_submit');
+          incrementTally('signup_submit_' + channel);
+        }
         detailedEvent(eventName, props);
         if (testMode && window.console) console.info('[measure]', eventName, props);
       }
@@ -1207,6 +1218,7 @@
             submitted_at: payload.submitted_at,
             session_id: sessionId || '',
             test_mode: testMode ? '1' : '0',
+            channel: channel,
             _gotcha: payload.gotcha,
             _subject: 'MeetWebinar waitlist signup'
           })
