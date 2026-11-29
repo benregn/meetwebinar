@@ -1,0 +1,19 @@
+index.html
+  s_585e3dabb3f05f::t_2d3b06965bea00 1229,1340
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a6c16f8c1f43cd59f8d414060d7b5b9f8eee8713",
+  "prompts": {},
+  "sessions": {
+    "s_585e3dabb3f05f": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2241b-b90c-7022-b815-b9d38deb707d",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson"
+    }
+  }
+}
