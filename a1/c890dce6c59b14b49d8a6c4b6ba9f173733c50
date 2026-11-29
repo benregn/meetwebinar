@@ -1,0 +1,19 @@
+index.html
+  s_585e3dabb3f05f::t_9fc9386570bf58 1121,1126,1130,1302,1316,1318,1323,1354,1359,1376-1377,1505,1599
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a1c890dce6c59b14b49d8a6c4b6ba9f173733c50",
+  "prompts": {},
+  "sessions": {
+    "s_585e3dabb3f05f": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2241b-b90c-7022-b815-b9d38deb707d",
+        "model": "swe-2-1-max"
+      },
+      "human_author": "Tomas Thor Jonsson"
+    }
+  }
+}
