@@ -1118,15 +1118,16 @@
         <aside class="signup-coupon" id="hero-signup" aria-label="Join the waitlist">
           <div class="coupon-head" aria-hidden="true"><span>Waitlist coupon</span><span>No payment</span></div>
           <div class="signup-panel">
-            <form class="signup-form" data-location="hero" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
+            <form class="signup-form" data-location="hero" method="post" action="https://script.google.com/macros/s/AKfycby2ooY_qyNyvSPPJ6LlpK1q-xG9fJ1OD7LS1LtYsnbExwux_PmpNbLzfe2QNAGoC1HW7w/exec">
               <label class="field">
                 <span>Email address</span>
                 <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
               </label>
+              <input type="hidden" name="kind" value="signup">
               <input type="hidden" name="tier" value="none">
               <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="button button-primary" type="submit">Join the waitlist</button>
-              <p class="form-note">No spam, no product claims, no payment — only meaningful waitlist updates while we validate.</p>
+              <p class="form-note">No spam, no product claims, no payment — only the waitlist and one event-planning question.</p>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -1298,7 +1299,7 @@
           </details>
           <details>
             <summary>What happens after I join the waitlist?</summary>
-            <div>Your interest is recorded for the validation. After that, only meaningful validation or launch updates. No drip-feed spam.</div>
+            <div>You should receive a short welcome email asking one question: “What’s the event you’re planning?” After that, only meaningful validation updates. No drip-feed spam.</div>
           </details>
           <details>
             <summary>Is this affiliated with Google?</summary>
@@ -1312,13 +1313,14 @@
       <div class="container">
         <div class="final-cta">
           <h2>Want this to exist?</h2>
-          <p>Tell us with your email. We will use it only for this waitlist and meaningful validation updates.</p>
+          <p>Tell us with your email. We will use it only for this waitlist, the welcome question, and meaningful validation updates.</p>
           <div class="signup-panel">
-            <form class="signup-form" data-location="footer" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
+            <form class="signup-form" data-location="footer" method="post" action="https://script.google.com/macros/s/AKfycby2ooY_qyNyvSPPJ6LlpK1q-xG9fJ1OD7LS1LtYsnbExwux_PmpNbLzfe2QNAGoC1HW7w/exec">
               <label class="field">
                 <span>Email address</span>
                 <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
               </label>
+              <input type="hidden" name="kind" value="signup">
               <input type="hidden" name="tier" value="none">
               <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="button button-primary" type="submit">Join the waitlist</button>
@@ -1349,11 +1351,12 @@
       <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
       <h2 id="tier-dialog-title">Join the waitlist</h2>
       <p id="tier-dialog-copy">This tier is a price hypothesis, not an available plan. Join the waitlist to record interest in it. You cannot pay today.</p>
-      <form class="signup-form" data-location="pricing-modal" method="post" action="https://formslist.com/f/kccIEQuvdV9h">
+      <form class="signup-form" data-location="pricing-modal" method="post" action="https://script.google.com/macros/s/AKfycby2ooY_qyNyvSPPJ6LlpK1q-xG9fJ1OD7LS1LtYsnbExwux_PmpNbLzfe2QNAGoC1HW7w/exec">
         <label class="field">
           <span>Email address</span>
           <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
         </label>
+        <input type="hidden" name="kind" value="signup">
         <input type="hidden" name="tier" value="none" data-tier-input>
         <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="button button-primary" type="submit">Join the waitlist</button>
@@ -1370,8 +1373,8 @@
       // Filled in at deploy time. Supported values:
       // - Google Apps Script web app URL (signup + detailed event log)
       // - FormsList /f/{hash} endpoint (signup capture only)
-      var FORM_ENDPOINT = 'https://formslist.com/f/kccIEQuvdV9h';
-      var APPS_SCRIPT_EVENT_ENDPOINT = '';
+      var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby2ooY_qyNyvSPPJ6LlpK1q-xG9fJ1OD7LS1LtYsnbExwux_PmpNbLzfe2QNAGoC1HW7w/exec';
+      var APPS_SCRIPT_EVENT_ENDPOINT = 'https://script.google.com/macros/s/AKfycby2ooY_qyNyvSPPJ6LlpK1q-xG9fJ1OD7LS1LtYsnbExwux_PmpNbLzfe2QNAGoC1HW7w/exec';
 
       var search = new URLSearchParams(window.location.search);
       var localHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(window.location.hostname);
@@ -1499,6 +1502,7 @@
         params.set('submitted_at', payload.submitted_at);
         params.set('session_id', sessionId || '');
         params.set('test_mode', testMode ? '1' : '0');
+        params.set('channel', channel);
         params.set('_gotcha', payload.gotcha);
         return fetch(FORM_ENDPOINT, {
           method: 'POST',
@@ -1592,7 +1596,7 @@
             trackEvent('signup_submit', { tier: payload.tier, location: payload.location });
 
             submitSignup(payload).then(function () {
-              setStatus(form, 'You are on the waitlist. Thank you — your interest has been recorded.', 'success');
+              setStatus(form, 'You are on the waitlist. Watch for the welcome email — it asks one short question.', 'success');
               form.reset();
               var tierInput = form.querySelector('[data-tier-input]');
               if (tierInput) tierInput.value = 'none';
